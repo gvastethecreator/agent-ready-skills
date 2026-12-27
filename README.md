@@ -9,7 +9,7 @@ Three Agent Skills for making products easier for agents to use.
 ## Quick start
 
 ```text
-npx skills add gvastethecreator/agent-ready
+npx skills add gvastethecreator/agent-ready-skills
 ```
 
 Copy `SKILLS/agent-ready-this`, `SKILLS/agent-ready-site`, and `SKILLS/web-agent-ready` into the skill directory your agent already loads.
