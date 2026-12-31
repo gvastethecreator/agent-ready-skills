@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_verified": "2026-09-30",
-  "note": "Internal lookup index for agent-ready-site, not an external standard. Recheck an entry's source before it drives a recommendation; drafts and agent tokens move. probe_site.py reads probe_paths, expect, and agents from this file.",
+  "note": "last_verified covers the full index. Individual reviewed_on dates supersede it for those entries. Internal lookup index for agent-ready-site, not an external standard. Recheck an entry's source before it drives a recommendation; drafts and agent tokens move. probe_site.py reads probe_paths, expect, and agents from this file.",
   "policies": {
     "baseline": "Check on every audit.",
     "recommended": "Recommend when a wanted agent class runs a job the capability serves.",
@@ -255,10 +255,10 @@
       "label": "WebMCP in-page tools",
       "check": "C7",
       "maturity": "Proposed; Chrome origin trial.",
-      "reviewed_on": "2026-10-26",
+      "reviewed_on": "2026-12-31",
       "consumers": "Browser agents in supporting Chrome builds.",
       "policy": "report-only",
-      "condition": "Recommend only for repeated, high-value do jobs; implementation belongs to web-agent-ready.",
+      "condition": "Recommend only for repeated, high-value do jobs; verify the browser contract before implementation.",
       "source": "https://developer.chrome.com/docs/ai/webmcp"
     },
     {

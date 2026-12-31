@@ -16,18 +16,11 @@ Audit a live website or web app the way agents meet it: over HTTP, in a browser,
 - `audit and fix`: also apply clear local fixes in the site's source when the repo is available: robots rules, headers, link tags, labels, server rendering of key facts. Larger interface builds need explicit implementation scope.
 - Traffic: the probe sends bounded GET requests only. In the browser, navigate and fill test inputs; stop before any consequential action. Sign in only with a test account on the user's own app. For third-party sites, audit public pages with the default budget.
 - CDN, WAF, and DNS dashboard changes need their own authority, even in `audit and fix`.
-- No other skill is required for this audit or its scoped fixes. Assign findings to the source component or team that owns them. For separately requested interface builds, use the project's existing API, page and authorization contracts and current official platform documentation. Search strategy and launch work stay outside this audit unless requested.
+- Assign findings to the source component or team that owns them. For separately requested interface builds, use the project's existing API, page and authorization contracts and current official platform documentation. Search strategy and launch work stay outside this audit unless requested.
 
-## Agent classes
+For one reported failure, trace just that job and client. Open only the matching check below. Return the first blocked step, evidence, fix and retest. Reserve the full matrix for broader audits.
 
-| Class | Reaches the site as | Needs |
-|---|---|---|
-| crawler | automated retrieval under the client's documented crawl policy | allowed access, discoverable pages, facts in the representation it reads |
-| fetch | user-directed URL retrieval, with client-specific headers, rendering and size limits | readable facts within those limits |
-| browser | rendered page through the tested DOM, accessibility or screenshot interface | usable controls, feedback and required session state |
-| programmatic | API or MCP client | a needed contract, discovery and authorization |
-
-Name the actual client when known. A synthetic user-agent header does not establish that client's identity, capabilities or success.
+Treat crawler discovery, user-directed fetch, rendered browser interaction and authorized API calls separately. Name the client. A spoofed user-agent proves nothing about that client's success.
 
 ## Process
 
@@ -66,12 +59,3 @@ Name the actual client when known. A synthetic user-agent header does not establ
 ## Evidence levels
 
 `probed` (HTTP observed) · `rendered` (DOM or accessibility tree observed) · `task` (job attempted up to the stop point) · `source` (code, config, or dashboard read) · `inferred` (docs or convention; label it). These support different claims: source inspection does not prove runtime success, and a generic probe does not prove a named vendor client works.
-
-## Resources
-
-- [references/checks.md](references/checks.md): check catalog by layer with pass criteria and owners.
-- [references/operate-test.md](references/operate-test.md): browser protocol, C checks, outcome rules.
-- [references/report.md](references/report.md): report template, ranking, optional score, scanner crosswalk.
-- [references/standards.json](references/standards.json): dated capability and agent-token registry; the probe reads its paths and tokens.
-- `scripts/probe_site.py`: bounded HTTP probe; `--help` for options.
-- `scripts/dom_probe.js`: rendered-page snapshot for the operate test.

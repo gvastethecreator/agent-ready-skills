@@ -9,10 +9,12 @@ Three Agent Skills for making products easier for agents to use.
 ## Quick start
 
 ```text
-npx skills add gvastethecreator/agent-ready
+npx skills add gvastethecreator/agent-ready-skills
 ```
 
 Copy `SKILLS/agent-ready-this`, `SKILLS/agent-ready-site`, and `SKILLS/web-agent-ready` into the skill directory your agent already loads.
+
+For larger projects, open the [offline planning worksheet](docs/agent-ready-this/planner.html).
 
 Optional helpers for `agent-ready-this` and `agent-ready-site`: Python 3.11+ and the standard library. See [assessment-cli.md](SKILLS/agent-ready-this/references/assessment-cli.md).
 

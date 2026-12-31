@@ -58,13 +58,13 @@
     .slice(0, LIMIT)
     .map(([name, count]) => ({ name, count }));
 
-  // Pointer-styled elements that are not reachable as controls.
+  // Inline click targets and pointer-styled elements that are not reachable as controls.
   const clickableNonSemantic = [];
-  for (const el of [...document.querySelectorAll("div, span, li, td, img, p, svg")].slice(0, 4000)) {
+  for (const el of [...document.querySelectorAll("div, span, li, td, img, p, svg, [onclick]")].slice(0, 4000)) {
     if (clickableNonSemantic.length >= 50) break;
     if (el.closest(interactiveSelector) || el.querySelector(interactiveSelector)) continue;
     if (clickableNonSemantic.some((parent) => parent.contains(el))) continue;
-    if (getComputedStyle(el).cursor === "pointer" && shown(el)) clickableNonSemantic.push(el);
+    if ((el.hasAttribute("onclick") || getComputedStyle(el).cursor === "pointer") && shown(el)) clickableNonSemantic.push(el);
   }
 
   const dialogs = [...document.querySelectorAll("[role=dialog], [role=alertdialog], [aria-modal=true], dialog[open]")]

@@ -33,20 +33,13 @@ WebMCP remains experimental. Before writing API code, read [webmcp.md](reference
    **Done:** valid calls produce truthful results, invalid calls produce bounded errors, and unsupported browsers retain the working UI.
 
 4. **Define registration and execution lifetimes.**
-   Remove tools when their view or access ends. Separately cancel work that must stop on route leave, logout, or user cancellation; registration cleanup alone does not establish that behavior. Prevent stale async completions from updating a departed view.
+   Remove tools when their view or access ends. Separately cancel work that must stop on route leave, logout, or user cancellation; registration cleanup alone does not establish that behavior. Bind each call to its starting account, workspace and view. On a switch, discard stale results even if cancellation lost the race.
    **Done:** discovery follows view ownership, execution follows the stated cancellation policy, and interrupted side effects are not reported as rolled back without proof.
 
 5. **Preserve user control.**
-   Read [security.md](references/security.md) for authorization, consequential actions, untrusted output, and cross-origin exposure. Preserve the product's confirmation policy and the user's existing authorization. Keep required review visible; hints and tool descriptions do not enforce permission.
+   For sensitive operations or cross-origin access, consult [security.md](references/security.md). Preserve the product's confirmation policy and the user's existing authorization. Keep required review visible; hints and tool descriptions do not enforce permission.
    **Done:** each tool has bounded arguments and results, honest side effects, and the applicable confirmation, retry, and recovery behavior.
 
 6. **Verify at closeout.**
    Follow [verify.md](references/verify.md). Observe discovery, one representative execution per changed risk, UI/result agreement, lifecycle, and the relevant failure path. Test the normal human path in the same desktop viewport. Add sizes only when responsive behavior changed.
    **Done:** the report distinguishes native execution, lifecycle tests, and markup inspection, with exact untested boundaries.
-
-## References
-
-- [webmcp.md](references/webmcp.md): API drift, registration, execution, cancellation, and types.
-- [declarative.md](references/declarative.md): form annotations, submission, and result handling.
-- [security.md](references/security.md): identity, effects, consent, origins, and output trust.
-- [verify.md](references/verify.md): evidence levels and checks.
